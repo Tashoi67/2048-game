@@ -13,16 +13,20 @@ if [ -z "$APP_URL" ] && [ -n "$RENDER_EXTERNAL_URL" ]; then
     export APP_URL="$RENDER_EXTERNAL_URL"
 fi
 
-# Ключ приложения, если Render его не сгенерировал
+# Правильный ключ приложения (Laravel требует base64-ключ 32 байта)
 if [ -z "$APP_KEY" ]; then
     [ -f .env ] || cp .env.example .env
     php artisan key:generate --force
+    export APP_KEY=$(grep '^APP_KEY=' .env | cut -d '=' -f 2-)
 fi
+
+# Права на запись для Apache
+chown -R www-data:www-data storage bootstrap/cache || true
 
 # Чистим старый кеш конфигурации
 php artisan config:clear || true
 
 # Создаём таблицы и админа (admin / admin123) — при повторном запуске ничего не ломается
-php artisan migrate --force --seed || echo "Миграции не выполнились — проверь переменные DB_* на Render"
+php artisan migrate --force --seed || echo "!!! Миграции не выполнились — проверь переменные DB_* на Render"
 
 apache2-foreground
