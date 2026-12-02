@@ -124,3 +124,7 @@ cd 2048-game
 php artisan migrate --seed
 php artisan serve
 ```
+
+## Публикация в интернете (Render.com)
+
+Подробная инструкция — в файле [`DEPLOY-RENDER.md`](DEPLOY-RENDER.md): аккаунт Render → Blueprint → репозиторий `2048-game` → Apply. Render сам создаст базу PostgreSQL, соберёт Docker-образ и выполнит миграции. Ссылка на сайт будет вида `https://game2048-xxxx.onrender.com`.

@@ -1,5 +1,9 @@
 * text=auto eol=lf
 
+# Docker-скрипты обязательно с LF, иначе не запустятся на Linux
+*.sh text eol=lf
+Dockerfile text eol=lf
+
 *.blade.php diff=html
 *.css diff=css
 *.html diff=html
